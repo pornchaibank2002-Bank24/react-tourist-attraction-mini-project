@@ -1,6 +1,13 @@
 import TripCard from "./TripCard";
 
-export default function TripList({ trips, isLoading, errorMessage, onTagSelect }) {
+export default function TripList({
+  trips,
+  keywords,
+  isLoading,
+  errorMessage,
+  onTagSelect,
+  onPhotoOpen,
+}) {
   if (isLoading && trips.length === 0) {
     return <p className="trip-list__status">กำลังค้นหาที่เที่ยว ...</p>;
   }
@@ -16,7 +23,13 @@ export default function TripList({ trips, isLoading, errorMessage, onTagSelect }
   return (
     <section className="trip-list">
       {trips.map((trip) => (
-        <TripCard key={trip.eid} trip={trip} onTagSelect={onTagSelect} />
+        <TripCard
+          key={trip.eid}
+          trip={trip}
+          keywords={keywords}
+          onTagSelect={onTagSelect}
+          onPhotoOpen={onPhotoOpen}
+        />
       ))}
     </section>
   );

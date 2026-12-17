@@ -50,11 +50,80 @@ body {
   color: #b5b5b5;
 }
 
+.selected-keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.selected-keyword {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 12px;
+  border-radius: 999px;
+  background-color: #eef4ff;
+  color: #2b2b2b;
+  font-size: 14px;
+}
+
+.selected-keyword__remove {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #4c8dff;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.selected-keyword__remove:hover {
+  background-color: #dbe7ff;
+}
+
+.clear-search-button {
+  display: block;
+  margin: 12px auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #4c8dff;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.search-result-count {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.keyword-highlight {
+  padding: 0 2px;
+  border-radius: 3px;
+  background-color: #ffe8a3;
+  color: inherit;
+}
+
 .trip-list {
   display: flex;
   flex-direction: column;
   gap: 42px;
-  margin-top: 48px;
+  margin-top: 28px;
 }
 
 .trip-list__status {
@@ -72,6 +141,15 @@ body {
   grid-template-columns: 280px minmax(0, 1fr) auto;
   align-items: start;
   gap: 28px;
+}
+
+.trip-cover-photo-button {
+  display: block;
+  width: 280px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
 }
 
 .trip-cover-photo {
@@ -151,6 +229,14 @@ body {
   list-style: none;
 }
 
+.trip-thumbnail-list__button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .trip-thumbnail-list__photo {
   width: 92px;
   height: 70px;
@@ -185,6 +271,63 @@ body {
   stroke-linejoin: round;
 }
 
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(17, 17, 17, 0.82);
+}
+
+.photo-viewer__frame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: min(920px, 100%);
+}
+
+.photo-viewer__photo {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  border-radius: 16px;
+  object-fit: contain;
+  background-color: #111111;
+}
+
+.photo-viewer__toolbar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.55);
+  transform: translateX(-50%);
+}
+
+.photo-viewer__nav,
+.photo-viewer__close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.photo-viewer__count {
+  margin: 0;
+  color: #ffffff;
+  font-size: 14px;
+}
+
 @media (max-width: 900px) {
   .page-header__title {
     font-size: 40px;
@@ -194,8 +337,12 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .trip-cover-photo-button,
   .trip-cover-photo {
     width: 100%;
+  }
+
+  .trip-cover-photo {
     height: 220px;
   }
 }
