@@ -93,6 +93,15 @@ body {
   line-height: 1.4;
 }
 
+.trip-card__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.trip-card__title-link:hover {
+  color: #4c8dff;
+}
+
 .trip-card__description {
   margin: 8px 0 0;
   font-size: 15px;

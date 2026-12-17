@@ -3,6 +3,7 @@ import ReadMoreLink from "./ReadMoreLink";
 import TripCoverPhoto from "./TripCoverPhoto";
 import TripTagList from "./TripTagList";
 import TripThumbnailList from "./TripThumbnailList";
+import TripTitle from "./TripTitle";
 import { truncateDescription } from "../utils/truncateDescription";
 
 export default function TripCard({ trip, onTagSelect }) {
@@ -14,7 +15,7 @@ export default function TripCard({ trip, onTagSelect }) {
     <article className="trip-card">
       <TripCoverPhoto src={coverPhotoUrl} alt={trip.title} />
       <div className="trip-card__content">
-        <h2 className="trip-card__title">{trip.title}</h2>
+        <TripTitle title={trip.title} url={trip.url} />
         <p className="trip-card__description">{shortDescription}</p>
         <ReadMoreLink url={trip.url} />
         <TripTagList tags={trip.tags} onTagSelect={onTagSelect} />

@@ -1,7 +1,7 @@
 export default function TripTagList({ tags, onTagSelect }) {
   return (
     <p className="trip-tag-list">
-      <span className="trip-tag-list__label">หมวด</span>
+      <span className="trip-tag-list__label">หมวด</span>{" "}
       {tags.map((tag, index) => {
         const isLastTag = index === tags.length - 1;
 

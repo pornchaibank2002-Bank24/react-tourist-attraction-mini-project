@@ -1,12 +1,9 @@
+import ExternalLink from "./ExternalLink";
+
 export default function ReadMoreLink({ url }) {
   return (
-    <a
-      className="read-more-link"
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <ExternalLink className="read-more-link" url={url}>
       อ่านต่อ
-    </a>
+    </ExternalLink>
   );
 }
