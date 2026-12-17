@@ -3,6 +3,7 @@ import PageHeader from "./components/PageHeader";
 import SearchBar from "./components/SearchBar";
 import TripList from "./components/TripList";
 import { useTripSearch } from "./hooks/useTripSearch";
+import { appendKeyword } from "./utils/appendKeyword";
 
 function App() {
   const [keyword, setKeyword] = useState("");
@@ -10,6 +11,10 @@ function App() {
 
   function handleKeywordChange(nextKeyword) {
     setKeyword(nextKeyword);
+  }
+
+  function handleTagSelect(tag) {
+    setKeyword((currentKeyword) => appendKeyword(currentKeyword, tag));
   }
 
   return (
@@ -20,7 +25,7 @@ function App() {
         trips={trips}
         isLoading={isLoading}
         errorMessage={errorMessage}
-        onTagSelect={handleKeywordChange}
+        onTagSelect={handleTagSelect}
       />
     </main>
   );

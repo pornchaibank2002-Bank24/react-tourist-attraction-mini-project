@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { copyTextToClipboard } from "../utils/copyTextToClipboard";
 
 export default function CopyLinkButton({ url }) {
   const [isCopied, setIsCopied] = useState(false);
 
   async function handleCopyLink() {
     try {
-      await navigator.clipboard.writeText(url);
+      await copyTextToClipboard(url);
       setIsCopied(true);
       window.setTimeout(() => setIsCopied(false), 1500);
     } catch {
@@ -13,9 +14,13 @@ export default function CopyLinkButton({ url }) {
     }
   }
 
+  const buttonClassName = isCopied
+    ? "copy-link-button copy-link-button--copied"
+    : "copy-link-button";
+
   return (
     <button
-      className="copy-link-button"
+      className={buttonClassName}
       type="button"
       aria-label={isCopied ? "คัดลอกลิงก์แล้ว" : "คัดลอกลิงก์สถานที่ท่องเที่ยว"}
       title={isCopied ? "คัดลอกลิงก์แล้ว" : "คัดลอกลิงก์"}

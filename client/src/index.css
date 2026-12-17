@@ -171,6 +171,10 @@ body {
   cursor: pointer;
 }
 
+.copy-link-button--copied {
+  color: #16a34a;
+}
+
 .copy-link-button svg {
   width: 46px;
   height: 46px;
