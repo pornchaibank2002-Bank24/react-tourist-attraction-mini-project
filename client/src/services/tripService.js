@@ -1,3 +1,5 @@
+import { validateTrips } from "../utils/validateTrips";
+
 const TRIP_API_URL = "http://localhost:4001/trips";
 
 export async function fetchTripsByKeyword(keyword) {
@@ -9,5 +11,10 @@ export async function fetchTripsByKeyword(keyword) {
   }
 
   const responseBody = await response.json();
-  return responseBody.data;
+
+  if (!responseBody || typeof responseBody !== "object") {
+    throw new Error("ข้อมูลสถานที่ท่องเที่ยวไม่ถูกต้อง");
+  }
+
+  return validateTrips(responseBody.data);
 }
